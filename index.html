@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Happy Monthsary ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: #000;
+      color: white;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      overflow-x: hidden;
+    }
+
+    /* Lock screen */
+    #lockScreen {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      background: black;
+      color: white;
+    }
+
+    #lockScreen input {
+      padding: 10px;
+      font-size: 1.2em;
+      margin: 10px;
+      border-radius: 5px;
+      border: none;
+      text-align: center;
+    }
+
+    #lockScreen button {
+      padding: 10px 20px;
+      font-size: 1.2em;
+      background: pink;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    /* Main content */
+    .content {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    h1 {
+      font-size: 2em;
+      margin: 20px 0;
+    }
+
+    /* Portrait video like TikTok */
+    .video-container {
+      width: 100%;
+      max-width: 500px;
+      aspect-ratio: 9 / 16;
+      background: black;
+    }
+
+    video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    /* Scrolling typing message */
+    .message-wrapper {
+      margin-top: 20px;
+      max-height: 300px;
+      overflow-y: auto;
+      width: 90%;
+      max-width: 600px;
+      border-radius: 10px;
+      padding: 15px;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .message-box {
+      font-size: 1.2em;
+      font-weight: bold;
+      white-space: pre-wrap;
+      text-align: center;
+    }
+
+    /* Floating emojis */
+    .emoji {
+      position: fixed;
+      bottom: -50px;
+      font-size: 32px;
+      animation: floatUp 6s infinite;
+      z-index: -1;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(-100vh); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Lock Screen -->
+  <div id="lockScreen">
+    <h2>Enter our Monthsary Date 💕</h2>
+    <input type="text" id="dateInput" placeholder="MM/DD/YYYY" />
+    <button onclick="checkDate()">Unlock</button>
+  </div>
+
+  <!-- Main Content -->
+  <div class="content" id="content">
+    <h1>❤️ HAPPY MONTHSARY ❤️</h1>
+
+    <div class="video-container">
+      <video id="loveVideo" autoplay loop playsinline>
+        <source src="LALOVE.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+    </div>
+
+    <div class="message-wrapper">
+      <div class="message-box" id="typedMessage"></div>
+    </div>
+
+    <!-- Floating emojis -->
+    <div class="emoji" style="left:5%; animation-delay:0s;">❤️</div>
+    <div class="emoji" style="left:15%; animation-delay:2s;">🌻</div>
+    <div class="emoji" style="left:30%; animation-delay:4s;">🐰</div>
+    <div class="emoji" style="left:50%; animation-delay:1s;">💐</div>
+    <div class="emoji" style="left:70%; animation-delay:3s;">💕</div>
+  </div>
+
+  <script>
+    function checkDate() {
+      const input = document.getElementById("dateInput").value.trim();
+      if (input === "12/18/2023") {
+        document.getElementById("lockScreen").style.display = "none";
+        document.getElementById("content").style.display = "flex";
+        playVideo();
+        typeMessage();
+      } else {
+        alert("Wrong date! Try again 💕");
+      }
+    }
+
+    function playVideo() {
+      const video = document.getElementById("loveVideo");
+      video.muted = false;
+      video.play().catch(() => {
+        video.setAttribute("controls", "true");
+      });
+    }
+
+    // Full love message
+    const message = "HAPPY MONTHSARY BABYY KOOO, THANKYOU FOR BEING WITH ME ALWAYS! TAGAL NA NATEN, ALMOST 2 YEARS NA, MAHAL NA MAHAL KO IKAW SUPERR AS INN, HIGIT PA SA ALAM MO, IKAW NA TALAGA YUNG BABAENG GUSTO KONG PAKASALAN, GUSTO KO MAGING NANAY NG MGA ANAK KO, AT HIGIT SA LAHAT MAKASAMA HABANG BUHAY, LOVE KO MAN IKAWW KAYA LOVEE MAGA SIKAP US HAA, WALANG SUSUKO PARA MAGING MAGANDA MAGIGING FUTURE NATEN KET DI MAYAMAN BASTA DI TAYO MAGUGUTOM LALO NA MGA ANAK NATEN, MAG ARAL IKAW MABUTI BABY, MAGSISIKAP NAMAN ME SA PARAAN KO, PARA SA FUTURE NATEN, HAPPY MONTHSARY BABYYY KOO. ❤️🥰🌻🐰💐💕";
+
+    let index = 0;
+
+    function typeMessage() {
+      if (index < message.length) {
+        const box = document.getElementById("typedMessage");
+        box.innerHTML += message.charAt(index);
+        box.scrollTop = box.scrollHeight; // auto scroll down
+        index++;
+        setTimeout(typeMessage, 60);
+      }
+    }
+  </script>
+</body>
+</html>
